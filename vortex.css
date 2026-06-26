@@ -1,0 +1,202 @@
+.volume-vortex-section {
+  color: #fff;
+  background:
+    radial-gradient(circle at 50% 18%, rgba(255, 242, 0, 0.34), transparent 28%),
+    radial-gradient(circle at 20% 80%, rgba(0, 255, 255, 0.32), transparent 34%),
+    linear-gradient(135deg, #000, #1b0037 42%, #ff00cc);
+}
+
+.volume-vortex-layout {
+  display: grid;
+  grid-template-columns: minmax(380px, 1.18fr) minmax(300px, 0.82fr);
+  gap: 14px;
+}
+
+.vortex-stage,
+.vortex-control-panel,
+.vortex-output-panel {
+  border-width: 5px;
+  border-style: ridge;
+  border-color: #fff #777 #777 #fff;
+  box-shadow: 6px 6px 0 #000;
+}
+
+.vortex-stage {
+  overflow: hidden;
+  background: #000;
+}
+
+#vortexCanvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #000;
+  image-rendering: pixelated;
+}
+
+.vortex-stage-footer {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  padding: 8px;
+  color: #37ff00;
+  font-family: "Courier New", monospace;
+  font-weight: 900;
+  background: #030303;
+  border-top: 3px groove #777;
+}
+
+.vortex-stage-footer span {
+  min-height: 50px;
+  padding: 5px;
+  text-align: center;
+  background: #000;
+  border: 2px inset #777;
+}
+
+.vortex-stage-footer b {
+  display: block;
+  color: #fff200;
+  font-size: 18px;
+}
+
+.vortex-control-panel {
+  display: grid;
+  gap: 10px;
+  padding: 10px;
+  color: #000;
+  background:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.82) 0 12px, rgba(210, 210, 210, 0.82) 12px 24px),
+    #ddd;
+}
+
+.vortex-control-panel label {
+  display: grid;
+  gap: 5px;
+  font-weight: 900;
+}
+
+.vortex-control-panel input,
+.vortex-control-panel select {
+  min-height: 42px;
+  width: 100%;
+  padding: 8px;
+  border: 3px inset #aaa;
+}
+
+.vortex-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.vortex-output-panel {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(320px, 0.9fr) minmax(360px, 1.1fr);
+  gap: 10px;
+  padding: 10px;
+  color: #000;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(255, 242, 0, 0.86)),
+    #fff;
+}
+
+.vortex-detail {
+  min-height: 260px;
+  padding: 12px;
+  color: #fff;
+  background:
+    radial-gradient(circle at 84% 16%, var(--vortex-color, #ff00cc) 0 10px, transparent 11px 30px),
+    linear-gradient(135deg, #000, #001eff);
+  border: 4px inset #777;
+}
+
+.vortex-detail h3 {
+  margin: 0 0 8px;
+  color: #fff200;
+  font-size: clamp(26px, 4vw, 46px);
+  text-shadow: 3px 3px #000;
+}
+
+.vortex-detail p {
+  margin: 8px 0;
+  font-weight: 900;
+  line-height: 1.55;
+}
+
+.vortex-detail code {
+  display: block;
+  padding: 7px;
+  color: #37ff00;
+  background: #000;
+  border: 3px inset #777;
+  white-space: normal;
+}
+
+.vortex-wall {
+  display: flex;
+  align-content: flex-start;
+  flex-wrap: wrap;
+  gap: 5px;
+  max-height: 420px;
+  overflow: auto;
+  padding: 8px;
+  background: #000;
+  border: 4px inset #777;
+}
+
+.vortex-chip {
+  max-width: 220px;
+  padding: 4px 6px;
+  color: #000;
+  font-size: 12px;
+  font-weight: 900;
+  background: var(--chip-color, #fff200);
+  border: 2px outset #fff;
+  box-shadow: 2px 2px 0 rgba(255, 255, 255, 0.35);
+}
+
+.vortex-chip:nth-child(3n) {
+  background: #00ffff;
+}
+
+.vortex-chip:nth-child(5n) {
+  background: #ff00cc;
+}
+
+.vortex-chip:nth-child(7n) {
+  background: #37ff00;
+}
+
+.vortex-log {
+  display: grid;
+  gap: 4px;
+  max-height: 190px;
+  overflow: auto;
+  padding: 8px;
+  color: #37ff00;
+  font-family: "Courier New", monospace;
+  font-size: 13px;
+  font-weight: 900;
+  background: #000;
+  border: 4px inset #777;
+}
+
+.vortex-log p {
+  margin: 0;
+}
+
+@media (max-width: 960px) {
+  .volume-vortex-layout,
+  .vortex-output-panel {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .vortex-stage-footer,
+  .vortex-buttons {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,133 @@
+.flash-arcade-section {
+  background:
+    linear-gradient(135deg, rgba(0, 0, 0, 0.94), rgba(41, 0, 88, 0.9) 44%, rgba(255, 0, 204, 0.82)),
+    url("./assets/retro-tile-sheet.png") center / 300px auto;
+}
+
+.flash-arcade-layout {
+  display: grid;
+  grid-template-columns: minmax(360px, 1fr) minmax(260px, 330px);
+  gap: 14px;
+}
+
+.flash-arcade-player,
+.flash-arcade-controls {
+  border-width: 4px;
+  border-style: ridge;
+  border-color: #fff #777 #777 #fff;
+  box-shadow: 5px 5px 0 #000;
+}
+
+.flash-arcade-player {
+  overflow: hidden;
+  background: #000;
+}
+
+#flashArcadeCanvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #000;
+  image-rendering: pixelated;
+  cursor: crosshair;
+}
+
+.flash-arcade-status {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px;
+  color: #37ff00;
+  font-family: "Courier New", monospace;
+  font-weight: 900;
+  background: #030303;
+  border-top: 3px groove #777;
+}
+
+.flash-arcade-controls {
+  display: grid;
+  gap: 10px;
+  padding: 10px;
+  background:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.75) 0 10px, rgba(210, 210, 210, 0.75) 10px 20px),
+    #ddd;
+}
+
+.flash-arcade-controls label {
+  display: grid;
+  gap: 5px;
+  color: #000;
+  font-weight: 900;
+}
+
+.flash-arcade-controls input[type="text"],
+.flash-arcade-controls input:not([type]) {
+  width: 100%;
+}
+
+.flash-arcade-controls input {
+  min-height: 40px;
+  padding: 8px;
+  border: 3px inset #aaa;
+}
+
+.arcade-tabs,
+.arcade-buttons {
+  display: grid;
+  gap: 7px;
+}
+
+.arcade-tabs {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.arcade-tabs button {
+  min-height: 42px;
+  padding: 7px;
+  color: #001eff;
+  font-weight: 900;
+  background: #fff;
+  border: 3px outset #fff;
+  box-shadow: 2px 2px 0 #000;
+}
+
+.arcade-tabs button[aria-pressed="true"] {
+  color: #000;
+  background: #fff200;
+  border-style: inset;
+}
+
+.arcade-log {
+  display: grid;
+  gap: 4px;
+  min-height: 154px;
+  max-height: 230px;
+  overflow: auto;
+  padding: 8px;
+  color: #37ff00;
+  font-family: "Courier New", monospace;
+  font-size: 13px;
+  font-weight: 900;
+  background: #000;
+  border: 4px inset #777;
+}
+
+.arcade-log p {
+  margin: 0;
+}
+
+@media (max-width: 960px) {
+  .flash-arcade-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .arcade-tabs {
+    grid-template-columns: 1fr;
+  }
+
+  .flash-arcade-status {
+    display: grid;
+  }
+}

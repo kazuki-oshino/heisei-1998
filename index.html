@@ -1,0 +1,1069 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="1998年ごろの個人ホームページを全力で作り込んだ電脳秘宝館。">
+    <title>電脳秘宝館1998 - ようこそ!!</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000'/%3E%3Crect x='6' y='6' width='52' height='52' fill='%23ff00cc'/%3E%3Crect x='14' y='14' width='36' height='36' fill='%2300ffff'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-size='26' font-family='monospace' font-weight='900' fill='%23000'%3E98%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="./styles.css">
+    <link rel="stylesheet" href="./flash-arcade.css">
+    <link rel="stylesheet" href="./vortex.css">
+    <link rel="stylesheet" href="./rooms.css">
+  </head>
+  <body>
+    <canvas id="spaceCanvas" class="space-canvas" aria-hidden="true"></canvas>
+
+    <div id="splash" class="splash" role="dialog" aria-label="電脳秘宝館の起動中">
+      <div class="splash-window">
+        <div class="titlebar">
+          <span>DENNO-HIHOUKAN.EXE</span>
+          <button class="titlebar-button" type="button" id="skipSplash" aria-label="起動画面を閉じる">×</button>
+        </div>
+        <div class="splash-inner">
+          <p class="dos-line">C:\HOMEPAGE\KAZUKI&gt; run surprise.bat</p>
+          <pre id="bootLog" class="boot-log" aria-live="polite"></pre>
+          <div class="progress-shell" aria-hidden="true">
+            <div id="bootProgress" class="progress-bar"></div>
+          </div>
+          <p class="blink">ただいま56kモデムで受信中... ちょっと待ってネ</p>
+        </div>
+      </div>
+    </div>
+
+    <header class="top-marquee" aria-label="お知らせ">
+      <marquee behavior="alternate" scrollamount="9">★☆★ キリ番を踏んだ方は掲示板まで!! 入口から出口まで全部手作りです。音が出ます。覚悟してください。 ★☆★</marquee>
+    </header>
+
+    <div class="page-shell">
+      <aside class="side-frame" aria-label="サイトメニュー">
+        <div class="owner-card">
+          <div class="owner-pixel" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <p class="owner-name">管理人: KAZUKI</p>
+          <p class="small">Since 1998-ish / Last update: <span id="lastUpdate">1998.08.31</span></p>
+        </div>
+
+        <div class="counter-box">
+          <p>あなたは</p>
+          <div id="hitCounter" class="hit-counter" aria-label="訪問者カウンター">000000</div>
+          <p>番目の旅人です</p>
+        </div>
+
+        <nav class="nav-box" aria-label="電脳秘宝館の展示室">
+          <a href="#entrance">入口</a>
+          <a href="#flash">おもしろ劇場</a>
+          <a href="#flash-arcade">Flash機能館</a>
+          <a href="#volume-vortex">物量の渦</a>
+          <a href="#diary">管理人日記</a>
+          <a href="#bbs">掲示板</a>
+          <a href="#heisei-ai">平成AI診断</a>
+          <a href="#portal">電脳検索</a>
+          <a href="#sozai">素材屋</a>
+          <a href="#keitai">ガラケー</a>
+          <a href="#pet">電脳ペット</a>
+          <a href="#magazine">メルマガ</a>
+          <a href="#profile">前略プロフ</a>
+          <a href="#converter">SNS変換</a>
+          <a href="#shop">平成通販</a>
+          <a href="#thread">匿名スレ</a>
+          <a href="#purikura">プリクラ</a>
+          <a href="#capsule">タイムカプセル</a>
+          <a href="#parts-gacha">部品ガチャ</a>
+          <a href="#frames">フレーム迷宮</a>
+          <a href="#rally">スタンプ</a>
+          <a href="#sitemap">地図</a>
+          <a href="#ad-lab">広告研究</a>
+          <a href="#credits">スタッフ</a>
+          <a href="#morning">朝儀式</a>
+          <a href="#oekaki">お絵かき</a>
+          <a href="#achievements">称号</a>
+          <a href="#visitors">来訪者</a>
+          <a href="#generated-assets">生成素材</a>
+          <a href="#rooms400">400室棟</a>
+          <a href="#webring">Web Ring</a>
+          <a href="#fortune">キリ番占い</a>
+          <a href="#midi">MIDI部屋</a>
+          <a href="#wallpaper">壁紙工房</a>
+          <a href="#analytics">アクセス解析</a>
+          <a href="#museum">時代混線</a>
+          <a href="#banner-game">バナー避け</a>
+          <a href="#desktop">Win窓地獄</a>
+          <a href="#sticker">シール帳</a>
+          <a href="#links">リンク集</a>
+          <a href="#changelog">更新履歴</a>
+          <a href="#basement">地下室</a>
+        </nav>
+
+        <div class="badges" aria-label="バナー置き場">
+          <span class="badge badge-hot">HOT!</span>
+          <span class="badge badge-best">BEST VIEW 800×600</span>
+          <span class="badge badge-ie">IE4? OK!</span>
+          <span class="badge badge-mail">MAIL ME</span>
+          <span class="badge badge-no">NO FRAME NO LIFE</span>
+        </div>
+      </aside>
+
+      <main class="main-frame">
+        <section id="entrance" class="hero-section">
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <p class="eyebrow blink">工事中なのに完成度が高いホームページ</p>
+              <h1>電脳秘宝館<br><span>1998</span></h1>
+              <p class="hero-text">
+                テーブルレイアウト、謎の音、横スクロール告知、痛いほど眩しい配色。
+                でも中身は今朝のために本気で詰めた、平成インターネットの迷宮です。
+              </p>
+              <div class="hero-actions">
+                <button type="button" class="chunky-button" data-jump="#flash">劇場へ突入</button>
+                <button type="button" class="chunky-button secondary" id="panicButton">謎ポップアップ</button>
+                <button type="button" class="chunky-button accent" id="motionToggle" aria-pressed="false">停止</button>
+              </div>
+            </div>
+            <div class="hero-machine" aria-label="電脳秘宝館の看板">
+              <div class="crt">
+                <canvas id="crtCanvas" width="360" height="260"></canvas>
+                <div class="scanline"></div>
+              </div>
+              <div class="keyboard">
+                <span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+          </div>
+          <div class="status-strip">
+            <span>MODE: HYPER TEXT</span>
+            <span>RANK: 町内5位</span>
+            <span id="clock">--:--:--</span>
+            <span>解像度は気合いで合わせてください</span>
+          </div>
+        </section>
+
+        <section class="content-section idea-board" aria-label="展示室一覧">
+          <h2>今日の展示室</h2>
+          <div class="idea-grid">
+            <article><strong>01</strong><span>謎ローディング入口</span></article>
+            <article><strong>02</strong><span>おもしろFlash風劇場</span></article>
+            <article><strong>03</strong><span>管理人の日記ログ</span></article>
+            <article><strong>04</strong><span>ローカル保存掲示板</span></article>
+            <article><strong>05</strong><span>Web Ring巡回</span></article>
+            <article><strong>06</strong><span>キリ番占い</span></article>
+            <article><strong>07</strong><span>WebAudio MIDI風部屋</span></article>
+            <article><strong>08</strong><span>タイル壁紙工房</span></article>
+            <article><strong>09</strong><span>ドラッグWin98窓</span></article>
+            <article><strong>10</strong><span>バナーとリンク集</span></article>
+            <article><strong>11</strong><span>秘密の地下室</span></article>
+            <article><strong>12</strong><span>隠しコマンド</span></article>
+            <article><strong>13</strong><span>平成AI診断ジェネレータ</span></article>
+            <article><strong>14</strong><span>電脳検索ポータル</span></article>
+            <article><strong>15</strong><span>88×31素材屋さん</span></article>
+            <article><strong>16</strong><span>ガラケー待受と着メロ</span></article>
+            <article><strong>17</strong><span>メールマガジン発行室</span></article>
+            <article><strong>18</strong><span>前略プロフィール生成</span></article>
+            <article><strong>19</strong><span>アクセス解析ごっこ</span></article>
+            <article><strong>20</strong><span>平成×令和混線博物館</span></article>
+            <article><strong>21</strong><span>バナー避けミニゲーム</span></article>
+            <article><strong>22</strong><span>シール帳コレクション</span></article>
+            <article><strong>23</strong><span>更新履歴タイムマシン</span></article>
+            <article><strong>24</strong><span>朝4時の隠しおまけ</span></article>
+            <article><strong>25</strong><span>電脳ペット育成室</span></article>
+            <article><strong>26</strong><span>令和SNS平成変換機</span></article>
+            <article><strong>27</strong><span>平成通販カート</span></article>
+            <article><strong>28</strong><span>匿名スレッド生成</span></article>
+            <article><strong>29</strong><span>プリクラ風フォトシール</span></article>
+            <article><strong>30</strong><span>未来へのタイムカプセル</span></article>
+            <article><strong>31</strong><span>ホームページ部品ガチャ</span></article>
+            <article><strong>32</strong><span>フレーム分割迷宮</span></article>
+            <article><strong>33</strong><span>全館スタンプラリー</span></article>
+            <article><strong>34</strong><span>サイトマップ迷路</span></article>
+            <article><strong>35</strong><span>平成広告研究所</span></article>
+            <article><strong>36</strong><span>スタッフロール</span></article>
+            <article><strong>37</strong><span>朝専用起動儀式</span></article>
+            <article><strong>38</strong><span>お絵かき掲示板</span></article>
+            <article><strong>39</strong><span>称号授与所</span></article>
+            <article><strong>40</strong><span>来訪者ログ発生装置</span></article>
+            <article><strong>41</strong><span>AI生成素材展示室</span></article>
+            <article><strong>42</strong><span>おもしろFlash機能館</span></article>
+            <article><strong>100K</strong><span>物量の渦アーカイブ</span></article>
+            <article><strong>400</strong><span>異様な掛け合わせ展示室棟</span></article>
+          </div>
+        </section>
+
+        <section id="heisei-ai" class="content-section heisei-ai-section">
+          <div class="section-title">
+            <p class="eyebrow">AIっぽいけど町内会アルゴリズム</p>
+            <h2>平成AI診断</h2>
+          </div>
+          <div class="ai-lab">
+            <form id="aiForm" class="ai-panel">
+              <label>ハンドルネーム <input name="handle" maxlength="24" placeholder="電脳の旅人"></label>
+              <label>今日の気分
+                <select name="mood">
+                  <option value="tag">タグ打ちで徹夜</option>
+                  <option value="kiriban">キリ番を狙う</option>
+                  <option value="diary">日記を更新したい</option>
+                  <option value="future">令和から迷い込んだ</option>
+                </select>
+              </label>
+              <label>回線速度 <input name="speed" type="range" min="14" max="128" value="56"></label>
+              <div class="checkbox-grid">
+                <label><input type="checkbox" name="traits" value="marquee" checked> 流れる文字が好き</label>
+                <label><input type="checkbox" name="traits" value="midi"> MIDIで泣ける</label>
+                <label><input type="checkbox" name="traits" value="bbs"> 掲示板に足跡を残す</label>
+                <label><input type="checkbox" name="traits" value="reiwa"> 令和の便利さも捨てない</label>
+              </div>
+              <button type="submit" class="chunky-button">診断する</button>
+            </form>
+            <div class="ai-result">
+              <div class="ai-orb" aria-hidden="true"><span>AI</span></div>
+              <h3 id="aiTitle">未診断</h3>
+              <p id="aiCopy">あなたの電脳属性を解析します。</p>
+              <div id="aiBadge" class="ai-badge">DENNO TYPE</div>
+              <button type="button" class="chunky-button secondary" id="saveAiBadge">シール帳へ貼る</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="portal" class="content-section portal-section">
+          <div class="section-title">
+            <p class="eyebrow">検索避けしているのに検索室</p>
+            <h2>電脳検索ポータル</h2>
+          </div>
+          <div class="portal-box">
+            <div class="search-row">
+              <input id="portalQuery" placeholder="例: キリ番 / MIDI / 令和 / 地下">
+              <button type="button" class="chunky-button" id="portalSearch">検索</button>
+              <button type="button" class="chunky-button secondary" id="portalLucky">I'm Feeling 平成</button>
+            </div>
+            <div class="portal-columns">
+              <div>
+                <h3>カテゴリ</h3>
+                <div id="portalCategories" class="portal-categories"></div>
+              </div>
+              <div>
+                <h3>検索結果</h3>
+                <div id="portalResults" class="portal-results" aria-live="polite"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="sozai" class="content-section sozai-section">
+          <div class="section-title">
+            <p class="eyebrow">直リンク禁止っぽい素材屋</p>
+            <h2>88×31素材工房</h2>
+          </div>
+          <div class="sozai-layout">
+            <canvas id="badgeCanvas" width="352" height="124" aria-label="バナー素材プレビュー"></canvas>
+            <div class="sozai-tools">
+              <label>文言 <input id="badgeText" maxlength="18" value="電脳秘宝館"></label>
+              <label>テーマ
+                <select id="badgeTheme">
+                  <option value="rainbow">虹色</option>
+                  <option value="metal">金属</option>
+                  <option value="midnight">深夜</option>
+                  <option value="school">学級新聞</option>
+                </select>
+              </label>
+              <button type="button" class="chunky-button" id="randomBadge">ランダム素材</button>
+              <button type="button" class="chunky-button secondary" id="collectBadge">シール帳へ保存</button>
+              <textarea id="badgeCode" readonly rows="4"></textarea>
+            </div>
+          </div>
+          <div id="dividerFactory" class="divider-factory" aria-label="区切り線素材"></div>
+        </section>
+
+        <section id="keitai" class="content-section keitai-section">
+          <div class="section-title">
+            <p class="eyebrow">iモードと令和の通知疲れ</p>
+            <h2>ガラケー待受製造機</h2>
+          </div>
+          <div class="keitai-lab">
+            <div class="phone-shell">
+              <div class="phone-screen">
+                <canvas id="phoneCanvas" width="240" height="320"></canvas>
+              </div>
+              <div class="phone-keys" aria-hidden="true">
+                <span>1</span><span>2</span><span>3</span>
+                <span>4</span><span>5</span><span>6</span>
+                <span>7</span><span>8</span><span>9</span>
+                <span>*</span><span>0</span><span>#</span>
+              </div>
+            </div>
+            <div class="keitai-controls">
+              <label>待受タイトル <input id="phoneTitle" maxlength="18" value="電脳秘宝館"></label>
+              <label>本文 <textarea id="phoneMessage" rows="4" maxlength="80">キリ番踏んだらメールしてネ</textarea></label>
+              <label>絵文字濃度 <input id="emojiLevel" type="range" min="1" max="9" value="5"></label>
+              <button type="button" class="chunky-button" id="renderPhone">待受更新</button>
+              <button type="button" class="chunky-button secondary" id="ringtoneButton">着メロ</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="pet" class="content-section pet-section">
+          <div class="section-title">
+            <p class="eyebrow">ブラウザに住む小さい管理人</p>
+            <h2>電脳ペット育成室</h2>
+          </div>
+          <div class="pet-layout">
+            <div class="pet-stage">
+              <canvas id="petCanvas" width="460" height="320" aria-label="電脳ペット"></canvas>
+              <div class="pet-status">
+                <span>なつき <b id="petLove">00</b></span>
+                <span>電波 <b id="petSignal">00</b></span>
+                <span>眠気 <b id="petSleep">00</b></span>
+              </div>
+            </div>
+            <div class="pet-controls">
+              <button type="button" class="chunky-button" id="feedPet">餌: HTMLタグ</button>
+              <button type="button" class="chunky-button secondary" id="playPet">遊ぶ: バナー投げ</button>
+              <button type="button" class="chunky-button secondary" id="sleepPet">寝かす</button>
+              <button type="button" class="chunky-button accent" id="petSticker">シール化</button>
+              <p id="petMessage">まだこちらを見ています。</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="magazine" class="content-section magazine-section">
+          <div class="section-title">
+            <p class="eyebrow">毎週水曜、来たり来なかったり</p>
+            <h2>メールマガジン発行室</h2>
+          </div>
+          <div class="magazine-layout">
+            <form id="magForm" class="mag-form">
+              <label>読者名 <input name="reader" maxlength="24" placeholder="購読者001"></label>
+              <label>好きな話題
+                <select name="topic">
+                  <option value="update">更新履歴</option>
+                  <option value="poem">深夜ポエム</option>
+                  <option value="secret">隠しページ</option>
+                  <option value="reiwa">令和観察</option>
+                </select>
+              </label>
+              <button type="submit" class="chunky-button">発行する</button>
+            </form>
+            <article class="mail-paper" id="magazinePaper">
+              <h3>DENNO-MAGAZINE Vol.000</h3>
+              <p>購読すると、あなた専用の微妙に長いメールが届きます。</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="profile" class="content-section profile-section">
+          <div class="section-title">
+            <p class="eyebrow">前略、プロフより</p>
+            <h2>前略プロフィール生成</h2>
+          </div>
+          <div class="profile-layout">
+            <form id="profileForm" class="profile-form">
+              <label>名前 <input name="name" maxlength="18" placeholder="管理人"></label>
+              <label>すき <input name="like" maxlength="24" placeholder="タグ打ち"></label>
+              <label>にがて <input name="weak" maxlength="24" placeholder="横幅固定"></label>
+              <label>令和の持ち物 <input name="modern" maxlength="24" placeholder="スマートウォッチ"></label>
+              <button type="submit" class="chunky-button">プロフ生成</button>
+            </form>
+            <div id="profileCard" class="profile-card">
+              <h3>前略プロフィール</h3>
+              <dl>
+                <dt>HN</dt><dd>未登録</dd>
+                <dt>属性</dt><dd>工事中</dd>
+              </dl>
+            </div>
+          </div>
+        </section>
+
+        <section id="converter" class="content-section converter-section">
+          <div class="section-title">
+            <p class="eyebrow">SNS投稿を平成個人サイトへ逆変換</p>
+            <h2>令和SNS平成変換機</h2>
+          </div>
+          <div class="converter-layout">
+            <div class="converter-input">
+              <label>令和の投稿
+                <textarea id="modernPost" rows="5" maxlength="180" placeholder="今日の作業ログ、ちょっと良かったこと、謎の気持ちなど"></textarea>
+              </label>
+              <div class="converter-buttons">
+                <button type="button" class="chunky-button" data-convert="diary">日記化</button>
+                <button type="button" class="chunky-button secondary" data-convert="bbs">掲示板化</button>
+                <button type="button" class="chunky-button secondary" data-convert="mag">メルマガ化</button>
+                <button type="button" class="chunky-button accent" data-convert="poem">ポエム化</button>
+              </div>
+            </div>
+            <article id="convertedPost" class="converted-post">
+              <h3>変換待ち</h3>
+              <p>令和の短い投稿を、平成の濃い余白へ変換します。</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="shop" class="content-section shop-section">
+          <div class="section-title">
+            <p class="eyebrow">代引き・郵便振替・気持ち払い</p>
+            <h2>平成ホームページ通販</h2>
+          </div>
+          <div class="shop-layout">
+            <div id="shopShelf" class="shop-shelf" aria-label="通販商品一覧"></div>
+            <aside class="cart-box">
+              <h3>買い物かご</h3>
+              <div id="cartItems" class="cart-items">まだ空です。</div>
+              <div class="cart-total">合計 <b id="cartTotal">0</b> 円相当の情緒</div>
+              <button type="button" class="chunky-button" id="checkoutCart">注文メールを書く</button>
+            </aside>
+          </div>
+        </section>
+
+        <section id="thread" class="content-section thread-section">
+          <div class="section-title">
+            <p class="eyebrow">匿名なのに妙に親切</p>
+            <h2>匿名スレッド生成機</h2>
+          </div>
+          <div class="thread-layout">
+            <form id="threadForm" class="thread-form">
+              <label>スレタイ <input name="title" maxlength="40" placeholder="平成のホームページを語るスレ"></label>
+              <label>話題 <textarea name="topic" rows="4" maxlength="160" placeholder="懐かしいけど新しいものについて"></textarea></label>
+              <button type="submit" class="chunky-button">スレ立て</button>
+            </form>
+            <div id="threadBoard" class="thread-board"></div>
+          </div>
+        </section>
+
+        <section id="purikura" class="content-section purikura-section">
+          <div class="section-title">
+            <p class="eyebrow">画像は生成、気分はゲームセンター</p>
+            <h2>プリクラ風フォトシール</h2>
+          </div>
+          <div class="purikura-layout">
+            <canvas id="purikuraCanvas" width="520" height="360" aria-label="プリクラ風画像"></canvas>
+            <div class="purikura-tools">
+              <label>名前 <input id="purikuraName" maxlength="16" value="DENNO"></label>
+              <label>らくがき <input id="purikuraScribble" maxlength="24" value="ズッ友リンク"></label>
+              <label>盛り度 <input id="purikuraLevel" type="range" min="1" max="10" value="7"></label>
+              <button type="button" class="chunky-button" id="renderPurikura">撮影</button>
+              <button type="button" class="chunky-button secondary" id="collectPurikura">シール帳へ貼る</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="capsule" class="content-section capsule-section">
+          <div class="section-title">
+            <p class="eyebrow">未来の朝へ置き手紙</p>
+            <h2>タイムカプセル</h2>
+          </div>
+          <div class="capsule-layout">
+            <form id="capsuleForm" class="capsule-form">
+              <label>未来の自分へ <textarea name="message" rows="5" maxlength="220" placeholder="朝に見たときの自分へ"></textarea></label>
+              <label>封印時間
+                <select name="delay">
+                  <option value="0">すぐ開く</option>
+                  <option value="60">1分だけ封印</option>
+                  <option value="3600">1時間だけ封印</option>
+                  <option value="14400">4時間だけ封印</option>
+                </select>
+              </label>
+              <button type="submit" class="chunky-button">封印する</button>
+            </form>
+            <div id="capsuleList" class="capsule-list"></div>
+          </div>
+        </section>
+
+        <section id="parts-gacha" class="content-section parts-section">
+          <div class="section-title">
+            <p class="eyebrow">ホームページ素材を引く</p>
+            <h2>部品ガチャ</h2>
+          </div>
+          <div class="parts-layout">
+            <div id="partsMachine" class="parts-machine">
+              <div id="partsBall" class="parts-ball">?</div>
+              <button type="button" class="chunky-button" id="drawPart">まわす</button>
+            </div>
+            <div id="partsResult" class="parts-result">まだ何も出ていません。</div>
+            <div id="partsCollection" class="parts-collection"></div>
+          </div>
+        </section>
+
+        <section id="frames" class="content-section frames-section">
+          <div class="section-title">
+            <p class="eyebrow">フレームセットの亡霊</p>
+            <h2>フレーム分割迷宮</h2>
+          </div>
+          <div class="frame-maze">
+            <div class="frame-cell frame-menu">
+              <button type="button" data-frame="home">HOME</button>
+              <button type="button" data-frame="diary">DIARY</button>
+              <button type="button" data-frame="secret">SECRET</button>
+              <button type="button" data-frame="exit">EXIT?</button>
+            </div>
+            <div id="frameMain" class="frame-cell frame-main">左メニューから選ぶと、右側だけが変わります。</div>
+            <div id="frameBanner" class="frame-cell frame-banner">NO FRAME NO LIFE</div>
+          </div>
+        </section>
+
+        <section id="flash" class="content-section flash-section">
+          <div class="section-title">
+            <p class="eyebrow">Shockwaveっぽいけど自作Canvas</p>
+            <h2>おもしろ劇場</h2>
+          </div>
+          <div class="flash-layout">
+            <div class="flash-stage-wrap">
+              <div class="fake-plugin-bar">
+                <span>Macromediaっぽいプレイヤー</span>
+                <span>FPS <b id="fpsReadout">00</b></span>
+              </div>
+              <canvas id="flashStage" width="640" height="360" aria-label="おもしろ劇場のアニメーション"></canvas>
+              <p id="flashCaption" class="flash-caption">「再生」を押すと、あの頃のテンポで何かが起きます。</p>
+            </div>
+            <div class="control-tower">
+              <button type="button" class="chunky-button" id="playFlash">再生</button>
+              <button type="button" class="chunky-button secondary" id="nextScene">次のネタ</button>
+              <button type="button" class="chunky-button secondary" id="glitchScene">バグらせる</button>
+              <label>
+                テンション
+                <input id="chaosRange" type="range" min="1" max="9" value="5">
+              </label>
+              <div id="sceneList" class="scene-list" aria-label="劇場の演目"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="flash-arcade" class="content-section flash-arcade-section">
+          <div class="section-title">
+            <p class="eyebrow">見るだけ禁止、押したら変なことが起きる</p>
+            <h2>おもしろFlash機能館</h2>
+          </div>
+          <div class="flash-arcade-layout">
+            <div class="flash-arcade-player">
+              <div class="fake-plugin-bar">
+                <span id="arcadeTitle">謝罪会見ジェネレータ.swf</span>
+                <span>SCORE <b id="arcadeScore">0000</b></span>
+              </div>
+              <canvas id="flashArcadeCanvas" width="720" height="420" aria-label="おもしろFlash機能館のミニアプリ"></canvas>
+              <div class="flash-arcade-status">
+                <span id="arcadeStatus">演目を選んで起動してください</span>
+                <span>COMBO <b id="arcadeCombo">00</b></span>
+              </div>
+            </div>
+            <div class="flash-arcade-controls">
+              <div class="arcade-tabs" role="tablist" aria-label="Flash機能館の演目">
+                <button type="button" data-arcade-app="apology" aria-pressed="true">謝罪会見</button>
+                <button type="button" data-arcade-app="close">閉じるボタン避け</button>
+                <button type="button" data-arcade-app="subtitle">空耳字幕</button>
+                <button type="button" data-arcade-app="rpg">相互リンクRPG</button>
+                <button type="button" data-arcade-app="beat">工事中音ゲー</button>
+              </div>
+              <label>勢い
+                <input id="arcadePower" type="range" min="1" max="10" value="6">
+              </label>
+              <label>投入テキスト
+                <input id="arcadeText" maxlength="34" value="キリ番踏んだら掲示板へ">
+              </label>
+              <div class="arcade-buttons">
+                <button type="button" class="chunky-button" id="arcadeStart">起動</button>
+                <button type="button" class="chunky-button secondary" id="arcadeAction">決定/投入</button>
+                <button type="button" class="chunky-button secondary" id="arcadeReset">巻き戻し</button>
+              </div>
+              <div class="arcade-log" id="arcadeLog" aria-live="polite"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="volume-vortex" class="content-section volume-vortex-section">
+          <div class="section-title">
+            <p class="eyebrow">10万行を超えたファイルがそのまま渦になる</p>
+            <h2>物量の渦アーカイブ</h2>
+          </div>
+          <div class="volume-vortex-layout">
+            <div class="vortex-stage">
+              <div class="fake-plugin-bar">
+                <span>DENNO-VORTEX-100K.DAT</span>
+                <span>PRESSURE <b id="vortexPressure">100%</b></span>
+              </div>
+              <canvas id="vortexCanvas" width="760" height="460" aria-label="物量の渦"></canvas>
+              <div class="vortex-stage-footer">
+                <span>RECORDS <b id="vortexCount">0</b></span>
+                <span>LINES <b id="vortexLines">0</b></span>
+                <span>VISIBLE <b id="vortexVisible">0</b></span>
+                <span>GOAL <b>300%</b></span>
+              </div>
+            </div>
+            <div class="vortex-control-panel">
+              <label>渦内検索
+                <input id="vortexSearch" placeholder="例: キリ番 / 生成AI / 謝罪 / NEW">
+              </label>
+              <label>圧の種類
+                <select id="vortexCategory">
+                  <option value="all">全部飲み込む</option>
+                </select>
+              </label>
+              <div class="vortex-buttons">
+                <button type="button" class="chunky-button" id="vortexStart">渦を一時停止</button>
+                <button type="button" class="chunky-button accent" id="vortexAmplify">300%へ増幅</button>
+                <button type="button" class="chunky-button secondary" id="vortexRandom">ランダム吸引</button>
+                <button type="button" class="chunky-button secondary" id="vortexFlood">900件シャワー</button>
+                <button type="button" class="chunky-button secondary" id="vortexReset">絞り込み解除</button>
+              </div>
+              <div id="vortexLog" class="vortex-log" aria-live="polite"></div>
+            </div>
+            <div class="vortex-output-panel">
+              <article id="vortexDetail" class="vortex-detail"></article>
+              <div id="vortexWall" class="vortex-wall" aria-label="増殖片の壁"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="diary" class="content-section diary-section">
+          <div class="section-title">
+            <p class="eyebrow">個人サイト三種の神器</p>
+            <h2>管理人日記</h2>
+          </div>
+          <div class="diary-layout">
+            <aside class="diary-index" id="diaryIndex" aria-label="日記インデックス"></aside>
+            <article class="diary-paper" id="diaryPaper">
+              <h3>1998/08/31 月曜日</h3>
+              <p>今日はホームページを作りすぎた。テーブルの中にテーブルを入れたら、人生が少し分かった気がする。</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="bbs" class="content-section bbs-section">
+          <div class="section-title">
+            <p class="eyebrow">CGI風 / localStorage製</p>
+            <h2>掲示板</h2>
+          </div>
+          <form id="guestbookForm" class="guestbook-form">
+            <label>お名前 <input name="name" maxlength="24" placeholder="通りすがり"></label>
+            <label>ホームページ <input name="url" maxlength="80" placeholder="http://"></label>
+            <label class="message-label">本文 <textarea name="message" rows="4" maxlength="180" placeholder="キリ番踏みました!!"></textarea></label>
+            <div class="stamp-row" role="radiogroup" aria-label="スタンプ">
+              <label><input type="radio" name="stamp" value="spark" checked> ★</label>
+              <label><input type="radio" name="stamp" value="fire"> 炎</label>
+              <label><input type="radio" name="stamp" value="ufo"> UFO</label>
+              <label><input type="radio" name="stamp" value="heart"> 心</label>
+            </div>
+            <button type="submit" class="chunky-button">書き込む</button>
+          </form>
+          <div id="guestbookList" class="guestbook-list" aria-live="polite"></div>
+        </section>
+
+        <section id="webring" class="content-section webring-section">
+          <div class="section-title">
+            <p class="eyebrow">つながる個人サイト文化</p>
+            <h2>Web Ring巡回</h2>
+          </div>
+          <div class="webring-console">
+            <div class="browser-chrome">
+              <div class="chrome-row"><span></span><span></span><span></span><b id="ringUrl">http://www.ne.jp/asahi/...</b></div>
+              <div id="ringSite" class="ring-site"></div>
+            </div>
+            <div class="webring-controls">
+              <button type="button" class="chunky-button secondary" id="ringPrev">前</button>
+              <button type="button" class="chunky-button" id="ringRandom">ランダム</button>
+              <button type="button" class="chunky-button secondary" id="ringNext">次</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="fortune" class="content-section fortune-section">
+          <div class="section-title">
+            <p class="eyebrow">踏んだ数字が運命</p>
+            <h2>キリ番占い</h2>
+          </div>
+          <div class="fortune-machine">
+            <div class="slot-display" id="slotDisplay">777777</div>
+            <button type="button" class="chunky-button" id="drawFortune">占う</button>
+            <div id="fortuneResult" class="fortune-result">今日のキリ番霊圧を測定します。</div>
+          </div>
+        </section>
+
+        <section id="midi" class="content-section midi-section">
+          <div class="section-title">
+            <p class="eyebrow">MIDIではなくWebAudio</p>
+            <h2>自作ジュークボックス</h2>
+          </div>
+          <div class="midi-deck">
+            <canvas id="midiScope" width="580" height="160" aria-label="音のビジュアライザー"></canvas>
+            <div class="cassette-controls">
+              <button type="button" class="chunky-button" id="playMusic">再生</button>
+              <button type="button" class="chunky-button secondary" id="stopMusic">停止</button>
+              <select id="musicPreset" aria-label="曲">
+                <option value="neon">NEON盆踊り</option>
+                <option value="modem">56k恋慕</option>
+                <option value="midnight">午前2時のタグ打ち</option>
+                <option value="profile">前略プロフの午後</option>
+                <option value="kiriban">キリ番行進曲</option>
+                <option value="pet">電脳ペットの昼寝</option>
+              </select>
+              <label>速度 <input id="tempoRange" type="range" min="70" max="190" value="132"></label>
+            </div>
+          </div>
+        </section>
+
+        <section id="wallpaper" class="content-section wallpaper-section">
+          <div class="section-title">
+            <p class="eyebrow">body background forever</p>
+            <h2>タイル壁紙工房</h2>
+          </div>
+          <div class="wallpaper-lab">
+            <div id="wallPreview" class="wall-preview"></div>
+            <div class="wall-controls">
+              <label>模様
+                <select id="patternSelect">
+                  <option value="checker">チェック</option>
+                  <option value="stars">星くず</option>
+                  <option value="circuit">電脳回路</option>
+                  <option value="hearts">愛のドット</option>
+                </select>
+              </label>
+              <label>色1 <input id="wallColorA" type="color" value="#ff00cc"></label>
+              <label>色2 <input id="wallColorB" type="color" value="#00ffff"></label>
+              <button type="button" class="chunky-button" id="applyWallpaper">全体に貼る</button>
+              <button type="button" class="chunky-button secondary" id="copyWallpaper">CSSをコピー</button>
+              <textarea id="wallpaperCode" readonly rows="4"></textarea>
+            </div>
+          </div>
+        </section>
+
+        <section id="analytics" class="content-section analytics-section">
+          <div class="section-title">
+            <p class="eyebrow">忍者ツールズっぽい気配</p>
+            <h2>アクセス解析ごっこ</h2>
+          </div>
+          <div class="analytics-layout">
+            <div class="analytics-board">
+              <div><span>本日</span><b id="statToday">000</b></div>
+              <div><span>昨日</span><b id="statYesterday">000</b></div>
+              <div><span>最大同時</span><b id="statPeak">000</b></div>
+              <div><span>謎クリック</span><b id="statClicks">000</b></div>
+            </div>
+            <canvas id="heatCanvas" width="520" height="260" aria-label="クリック熱量マップ"></canvas>
+            <div class="referrer-box">
+              <h3>リンク元</h3>
+              <ol id="referrerList"></ol>
+              <button type="button" class="chunky-button secondary" id="fakeRefreshStats">解析ログ更新</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="museum" class="content-section museum-section">
+          <div class="section-title">
+            <p class="eyebrow">平成にはなかった概念を平成に埋める</p>
+            <h2>平成×令和混線博物館</h2>
+          </div>
+          <div class="museum-layout">
+            <div id="timelineRail" class="timeline-rail"></div>
+            <div class="anachronism-machine">
+              <h3>時代混線ガチャ</h3>
+              <div id="mixResult" class="mix-result">「スマホ決済」×「無断リンク禁止」</div>
+              <button type="button" class="chunky-button" id="mixButton">混ぜる</button>
+              <button type="button" class="chunky-button secondary" id="collectMix">シール帳へ貼る</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="banner-game" class="content-section banner-game-section">
+          <div class="section-title">
+            <p class="eyebrow">88×31に当たると即リンク</p>
+            <h2>バナー避けミニゲーム</h2>
+          </div>
+          <div class="game-layout">
+            <canvas id="gameCanvas" width="640" height="360" aria-label="バナー避けゲーム"></canvas>
+            <div class="game-panel">
+              <div class="game-score">SCORE <b id="gameScore">00000</b></div>
+              <div class="game-score">HI <b id="gameHighScore">00000</b></div>
+              <button type="button" class="chunky-button" id="startGame">開始</button>
+              <button type="button" class="chunky-button secondary" id="gameSlow">低速モード</button>
+              <p>マウスか指で白いカーソルを動かし、降ってくるバナーを避けます。</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="desktop" class="content-section desktop-section">
+          <div class="section-title">
+            <p class="eyebrow">閉じても増える</p>
+            <h2>Win窓地獄</h2>
+          </div>
+          <div id="desktopArea" class="desktop-area" aria-label="ドラッグできる窓">
+            <div class="desktop-icon" data-window="memo"><span>□</span><b>memo.txt</b></div>
+            <div class="desktop-icon" data-window="rank"><span>◇</span><b>rank.exe</b></div>
+            <div class="desktop-icon" data-window="mail"><span>@</span><b>mailbox</b></div>
+            <div class="win-window" style="left: 28px; top: 34px;">
+              <div class="titlebar drag-handle"><span>readme.txt</span><button type="button" class="titlebar-button">×</button></div>
+              <div class="win-body">
+                <p>この窓はドラッグできます。閉じると、たまに増えます。</p>
+                <button type="button" class="chunky-button secondary spawn-error">エラー発生</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="oekaki" class="content-section oekaki-section">
+          <div class="section-title">
+            <p class="eyebrow">ペンタブがなくても魂で描く</p>
+            <h2>お絵かき掲示板</h2>
+          </div>
+          <div class="oekaki-layout">
+            <canvas id="oekakiCanvas" width="640" height="420" aria-label="お絵かきキャンバス"></canvas>
+            <div class="oekaki-tools">
+              <label>色 <input id="drawColor" type="color" value="#ff00cc"></label>
+              <label>太さ <input id="drawSize" type="range" min="2" max="28" value="8"></label>
+              <button type="button" class="chunky-button" id="clearOekaki">白紙</button>
+              <button type="button" class="chunky-button secondary" id="stampOekaki">スタンプ</button>
+              <button type="button" class="chunky-button accent" id="saveOekaki">投稿する</button>
+              <p>投稿するとシール帳と来訪者ログに反映されます。</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="achievements" class="content-section achievements-section">
+          <div class="section-title">
+            <p class="eyebrow">令和の実績解除を平成の賞状で</p>
+            <h2>称号授与所</h2>
+          </div>
+          <div class="achievements-layout">
+            <div id="achievementList" class="achievement-list"></div>
+            <div class="achievement-panel">
+              <button type="button" class="chunky-button" id="refreshAchievements">称号を確認</button>
+              <button type="button" class="chunky-button secondary" id="awardAchievementSticker">賞状をシール帳へ</button>
+              <p id="achievementSummary">まだ審査前です。</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="visitors" class="content-section visitors-section">
+          <div class="section-title">
+            <p class="eyebrow">人が来ている気配だけは濃い</p>
+            <h2>来訪者ログ発生装置</h2>
+          </div>
+          <div class="visitors-layout">
+            <div id="visitorLog" class="visitor-log"></div>
+            <div class="visitor-controls">
+              <button type="button" class="chunky-button" id="summonVisitor">来訪者を呼ぶ</button>
+              <button type="button" class="chunky-button secondary" id="visitorToBbs">掲示板へ転載</button>
+              <label>賑わい <input id="visitorNoise" type="range" min="1" max="10" value="5"></label>
+            </div>
+          </div>
+        </section>
+
+        <section id="generated-assets" class="content-section generated-assets-section">
+          <div class="section-title">
+            <p class="eyebrow">AI生成素材も平成の棚へ収納</p>
+            <h2>生成素材展示室</h2>
+          </div>
+          <div class="generated-assets-layout">
+            <figure class="asset-card asset-card-wide">
+              <img src="./assets/denno-poster.png" alt="電脳秘宝館のレトロポスター">
+              <figcaption>電脳秘宝館ポスター</figcaption>
+            </figure>
+            <figure class="asset-card">
+              <img src="./assets/denno-mascot.png" alt="CRTモニター型の電脳マスコット">
+              <figcaption>電脳マスコット</figcaption>
+            </figure>
+            <figure class="asset-card">
+              <img src="./assets/retro-tile-sheet.png" alt="星やチェック柄のレトロ背景タイル">
+              <figcaption>背景タイル素材</figcaption>
+            </figure>
+          </div>
+          <div class="generated-asset-actions">
+            <button type="button" class="chunky-button" id="applyGeneratedTile">生成タイルを全体に貼る</button>
+            <button type="button" class="chunky-button secondary" id="collectGeneratedMascot">マスコットをシール帳へ</button>
+          </div>
+        </section>
+
+        <section id="rooms400" class="content-section rooms400-section">
+          <div class="section-title">
+            <p class="eyebrow">平成×平成 / 平成×令和の異様な掛け合わせ</p>
+            <h2>400室棟</h2>
+          </div>
+          <div class="rooms400-console">
+            <div class="rooms400-controls">
+              <label>検索
+                <input id="roomsSearch" placeholder="例: キリ番 / AI / 素材 / 午前2時 / 令和">
+              </label>
+              <label>時代の混線
+                <select id="roomsEra">
+                  <option value="all">全部</option>
+                  <option value="平成x平成">平成x平成</option>
+                  <option value="平成x令和">平成x令和</option>
+                </select>
+              </label>
+              <label>展示ジャンル
+                <select id="roomsGenre">
+                  <option value="all">全部</option>
+                </select>
+              </label>
+              <div class="rooms400-stats">
+                <span>表示<br><b id="roomsVisibleCount">0</b></span>
+                <span>総数<br><b id="roomsTotalCount">400</b></span>
+                <span>保存<br><b id="roomsFavoriteCount">0</b></span>
+              </div>
+              <button type="button" class="chunky-button" id="roomsRandom">ランダム巡回</button>
+              <button type="button" class="chunky-button secondary" id="roomsReset">検索解除</button>
+              <button type="button" class="chunky-button secondary" id="roomsFavorite">お気に入り</button>
+              <button type="button" class="chunky-button secondary" id="roomsCopy">展示室メモをコピー</button>
+            </div>
+            <article id="roomsDetail" class="rooms400-detail" aria-live="polite"></article>
+          </div>
+          <div class="rooms400-grid-wrap">
+            <div id="roomsGrid" class="rooms400-grid" aria-label="400個の展示室一覧"></div>
+          </div>
+        </section>
+
+        <section id="sticker" class="content-section sticker-section">
+          <div class="section-title">
+            <p class="eyebrow">集めるほど朝が濃くなる</p>
+            <h2>シール帳</h2>
+          </div>
+          <div class="sticker-layout">
+            <div id="stickerAlbum" class="sticker-album" aria-live="polite"></div>
+            <div class="sticker-controls">
+              <button type="button" class="chunky-button" id="dailySticker">本日のシール</button>
+              <button type="button" class="chunky-button secondary" id="sortStickers">整列</button>
+              <button type="button" class="chunky-button secondary" id="clearStickers">白紙に戻す</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="rally" class="content-section rally-section">
+          <div class="section-title">
+            <p class="eyebrow">全館を歩くほど埋まる</p>
+            <h2>電脳スタンプラリー</h2>
+          </div>
+          <div class="rally-layout">
+            <div id="rallyGrid" class="rally-grid" aria-live="polite"></div>
+            <div class="rally-panel">
+              <div class="rally-meter"><span id="rallyMeter"></span></div>
+              <p id="rallyMessage">まだ入口の匂いがします。</p>
+              <button type="button" class="chunky-button" id="claimRallyReward">景品交換</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="sitemap" class="content-section sitemap-section">
+          <div class="section-title">
+            <p class="eyebrow">リンクの森を可視化</p>
+            <h2>サイトマップ迷路</h2>
+          </div>
+          <div class="sitemap-layout">
+            <canvas id="mapCanvas" width="720" height="420" aria-label="サイトマップ迷路"></canvas>
+            <div class="map-panel">
+              <button type="button" class="chunky-button" id="shuffleMap">迷路を組み替える</button>
+              <button type="button" class="chunky-button secondary" id="mapToRandom">どこかへ飛ぶ</button>
+              <p id="mapHint">ノードは展示室です。線は気分です。</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="ad-lab" class="content-section ad-section">
+          <div class="section-title">
+            <p class="eyebrow">クリック率より熱量</p>
+            <h2>平成広告研究所</h2>
+          </div>
+          <div class="ad-layout">
+            <div id="adPreview" class="ad-preview">今すぐ登録!!</div>
+            <form id="adForm" class="ad-form">
+              <label>商品名 <input name="product" maxlength="24" value="電脳秘宝館"></label>
+              <label>煽り文 <input name="pitch" maxlength="40" value="朝のテンションを強制起動"></label>
+              <label>広告圧 <input name="pressure" type="range" min="1" max="10" value="7"></label>
+              <button type="submit" class="chunky-button">広告生成</button>
+              <button type="button" class="chunky-button secondary" id="adToSticker">シール帳へ</button>
+            </form>
+          </div>
+        </section>
+
+        <section id="credits" class="content-section credits-section">
+          <div class="section-title">
+            <p class="eyebrow">なぜか壮大</p>
+            <h2>スタッフロール</h2>
+          </div>
+          <div class="credits-stage">
+            <div id="creditsRoll" class="credits-roll"></div>
+          </div>
+          <div class="credits-controls">
+            <button type="button" class="chunky-button" id="rerollCredits">肩書きを増やす</button>
+            <button type="button" class="chunky-button secondary" id="creditsFinale">拍手する</button>
+          </div>
+        </section>
+
+        <section id="morning" class="content-section morning-section">
+          <div class="section-title">
+            <p class="eyebrow">朝見たときだけでなく今も起動</p>
+            <h2>朝専用起動儀式</h2>
+          </div>
+          <div class="morning-layout">
+            <div class="morning-sun" aria-hidden="true"><span>朝</span></div>
+            <div class="morning-panel">
+              <p id="morningMessage">今日の電脳濃度を測定しています。</p>
+              <button type="button" class="chunky-button" id="runMorning">儀式を開始</button>
+              <button type="button" class="chunky-button secondary" id="morningBookmark">今日の合言葉</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="links" class="content-section links-section">
+          <div class="section-title">
+            <p class="eyebrow">相互リンク募集中</p>
+            <h2>リンク集とバナー</h2>
+          </div>
+          <div class="link-farm">
+            <a class="retro-link" href="#flash">爆速劇場倉庫</a>
+            <a class="retro-link" href="#diary">日記アンテナ</a>
+            <a class="retro-link" href="#bbs">掲示板共和国</a>
+            <a class="retro-link" href="#wallpaper">背景画像工房</a>
+            <a class="retro-link" href="#basement">謎ページ入口</a>
+          </div>
+          <div id="badgeFactory" class="badge-factory"></div>
+        </section>
+
+        <section id="changelog" class="content-section changelog-section">
+          <div class="section-title">
+            <p class="eyebrow">更新履歴が本体</p>
+            <h2>更新履歴タイムマシン</h2>
+          </div>
+          <div class="logbook-layout">
+            <div class="logbook-controls">
+              <button type="button" class="chunky-button" id="addFakeUpdate">更新を捏造</button>
+              <button type="button" class="chunky-button secondary" id="rewindUpdates">1998へ戻す</button>
+            </div>
+            <div id="updateLog" class="update-log"></div>
+          </div>
+        </section>
+
+        <section id="basement" class="content-section basement-section">
+          <div class="section-title">
+            <p class="eyebrow">見つけた人だけ</p>
+            <h2>秘密の地下室</h2>
+          </div>
+          <div class="terminal">
+            <p>DENNO&gt; <input id="secretCommand" autocomplete="off" spellcheck="false" placeholder="command"></p>
+            <pre id="secretOutput">隠しコマンドを待っています...</pre>
+          </div>
+          <div id="secretVault" class="secret-vault" hidden>
+            <h3>地下室へようこそ</h3>
+            <p>あなたは古代HTMLの匂いに導かれました。ここには、なぜか朝4時にだけ光るバナーがあります。</p>
+            <button type="button" class="chunky-button accent" id="summonFinale">最終演出</button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="floatingStamps" class="floating-stamps" aria-hidden="true"></div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <footer class="footer">
+      <p>Copyright (c) 1998-2026 電脳秘宝館. 無断リンク歓迎。相互リンクは掲示板まで。</p>
+    </footer>
+
+    <script src="./rooms-authored-data.js"></script>
+    <script src="./rooms-data.js"></script>
+    <script src="./vortex-archive-data.js"></script>
+    <script src="./app.js"></script>
+    <script src="./flash-arcade.js"></script>
+    <script src="./vortex.js"></script>
+    <script src="./rooms.js"></script>
+  </body>
+</html>
